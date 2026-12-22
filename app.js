@@ -49,3 +49,16 @@ photos.forEach((photo,index) => {
 })
 document.querySelector('#next').onclick = () => showPhoto(current + 1)
 document.querySelector('#prev').onclick = () => showPhoto(current - 1)
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const titleObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < 0.25) continue
+      const title = entry.target
+      title.classList.add('heading-enter')
+      titleObserver.unobserve(title)
+    }
+  }, { threshold: 0.25 })
+
+  document.querySelectorAll('h2').forEach(title => titleObserver.observe(title))
+}
