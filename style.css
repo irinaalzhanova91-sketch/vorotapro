@@ -84,3 +84,36 @@ section{padding:36px 0}
 h2{margin-bottom:14px}
 footer{font-size:16px}
 }
+
+h2 {
+  position: relative;
+  align-self: start;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 2px;
+  width: 1.25em;
+  height: 4px;
+  background: #ffc323;
+  transform: skewX(-22deg);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h2.heading-enter {
+    animation: title-lift 320ms cubic-bezier(.2,.7,.25,1);
+  }
+  h2.heading-enter::after {
+    animation: accent-open 260ms 80ms ease-out backwards;
+  }
+}
+@keyframes title-lift {
+  from { opacity: .35; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes accent-open {
+  from { transform: skewX(-22deg) scaleX(0); }
+  to { transform: skewX(-22deg) scaleX(1); }
+}
